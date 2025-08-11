@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopnix Onboarding Wizard</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .wizard-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-section {
+            display: none;
+        }
+
+        .step-section.active {
+            display: block;
+        }
+
+        .card {
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .card.selected {
+            border: 2px solid #00c7b7; /* Turquoise */
+            box-shadow: 0 0 0 4px rgba(0, 199, 183, 0.2);
+        }
+
+        .btn-custom-orange {
+            background-color: #ff914d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-weight: 600;
+        }
+
+        .btn-custom-orange:hover {
+            background-color: #ff7d33;
+            color: white;
+        }
+
+        .btn-custom-blue {
+            background-color: #007bff; /* A standard blue for 'Next' */
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 10px 20px;
+        }
+
+        .btn-custom-blue:hover {
+            background-color: #0069d9;
+            color: white;
+        }
+        
+        .btn-custom-blue:disabled {
+            background-color: #a0a0a0;
+            cursor: not-allowed;
+        }
+
+        .btn-custom-grey {
+            background-color: #6c757d;
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 10px 20px;
+        }
+        
+        .btn-custom-grey:hover {
+            background-color: #5a6268;
+            color: white;
+        }
+
+        .progress-bar-custom {
+            height: 10px;
+            background-color: #00c7b7;
+        }
+
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            padding: 10px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .scroll-section {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 15px; /* For scrollbar space */
+        }
+        
+        /* Custom checkbox style */
+        .form-check-input:checked {
+            background-color: #00c7b7;
+            border-color: #00c7b7;
+        }
+
+        .flow-diagram-box {
+            background-color: #e6f9f8; /* Light turquoise */
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .flow-item {
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: white;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .flow-item.product-type { background-color: #007bff; }
+        .flow-item.category { background-color: #ffc107; }
+        .flow-item.sub-category { background-color: #ffc107; }
+        .flow-item.product { background-color: #6c757d; }
+        .flow-arrow {
+            color: #6c757d;
+            font-size: 1.5rem;
+            margin: -5px 0;
+        }
+
+        .product-image-upload {
+            border: 2px dashed #e0e0e0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100px;
+            height: 100px;
+            font-size: 2rem;
+            color: #a0a0a0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .product-image-upload:hover {
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container my-5">
+    <div class="wizard-container">
+        <!-- Header -->
+        <h2 class="mb-4 text-center">Redesign the Shop onboarding wizard</h2>
+        <div class="progress mb-4" style="height: 10px;">
+            <div class="progress-bar progress-bar-custom" role="progressbar" style="width: 33.33%;" aria-valuenow="33.33" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+
+        <!-- Step 1: Select Theme -->
+        <div id="step-1" class="step-section active">
+            <h3 class="mb-5 text-center">Step 1 - The user will select a theme</h3>
+            <div class="row g-4 justify-content-center">
+                <!-- Bags Theme Card -->
+                <div class="col-md-4">
+                    <div class="card p-3 h-100 text-center theme-card" data-theme="bags">
+                        <img src="https://placehold.co/400x250/00c7b7/ffffff?text=Bags+Theme" class="card-img-top rounded mb-3" alt="Bags Theme">
+                        <h5 class="card-title fw-bold mb-0">Bags theme <span class="fw-normal">(recommended)</span></h5>
+                        <div class="mt-3 apply-button-container">
+                            <button class="btn btn-primary apply-btn">Apply</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Flex Theme Card -->
+                <div class="col-md-4">
+                    <div class="card p-3 h-100 text-center theme-card" data-theme="flex">
+                        <img src="https://placehold.co/400x250/ff914d/ffffff?text=Flex+Theme" class="card-img-top rounded mb-3" alt="Flex Theme">
+                        <h5 class="card-title fw-bold mb-0">Flex theme</h5>
+                        <div class="mt-3 apply-button-container">
+                            <button class="btn btn-primary apply-btn">Apply</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Chic Theme Card -->
+                <div class="col-md-4">
+                    <div class="card p-3 h-100 text-center theme-card" data-theme="chic">
+                        <img src="https://placehold.co/400x250/007bff/ffffff?text=Chic+Theme" class="card-img-top rounded mb-3" alt="Chic Theme">
+                        <h5 class="card-title fw-bold mb-0">Chic theme</h5>
+                        <div class="mt-3 apply-button-container">
+                            <button class="btn btn-primary apply-btn">Apply</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex justify-content-end mt-5">
+                <button id="next-step-1" class="btn btn-custom-blue" disabled>Next</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Add Product Type & Category -->
+        <div id="step-2" class="step-section">
+            <h3 class="mb-4 text-center">Lets add a type, Category and Sub-category</h3>
+            <div class="row">
+                <div class="col-lg-7">
+                    <div class="p-4 border rounded">
+                        <div class="mb-3">
+                            <label for="product-type" class="form-label">Add a product type</label>
+                            <input type="text" class="form-control" id="product-type" placeholder="eg-books">
+                        </div>
+                        <div class="mb-3">
+                            <label for="category" class="form-label">Add a category (optional)</label>
+                            <input type="text" class="form-control" id="category" placeholder="eg-Academic book">
+                        </div>
+                        <div class="mb-3">
+                            <label for="sub-category" class="form-label">Add a sub-category (optional)</label>
+                            <input type="text" class="form-control" id="sub-category" placeholder="eg-medical book">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="flow-diagram-box text-center">
+                        <h5 class="fw-bold mb-3">Product Flow</h5>
+                        <div class="flow-item product-type">Product type</div>
+                        <i class="fas fa-arrow-down flow-arrow"></i>
+                        <div class="flow-item category">Category</div>
+                        <i class="fas fa-arrow-down flow-arrow"></i>
+                        <div class="flow-item sub-category">Sub-Category</div>
+                        <div class="d-flex align-items-center mt-3">
+                            <i class="fas fa-arrow-right me-2 flow-arrow"></i>
+                            <div class="flow-item product">Product</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between mt-5">
+                <button id="back-step-2" class="btn btn-custom-grey">Back</button>
+                <button id="next-step-2" class="btn btn-custom-blue">Next</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Product Details & Pricing -->
+        <div id="step-3" class="step-section">
+            <h3 class="mb-4 text-center">Lets add your first product</h3>
+            <div class="row">
+                <div class="col-lg-7">
+                    <div class="scroll-section">
+                        <h5 class="fw-bold mb-3">Basic Details</h5>
+                        <div class="mb-3">
+                            <label for="product-name" class="form-label">Product name</label>
+                            <input type="text" class="form-control" id="product-name" placeholder="eg-anatomy book">
+                        </div>
+                        <div class="mb-3">
+                            <label for="product-description" class="form-label">Product Description</label>
+                            <textarea class="form-control" id="product-description" rows="3" placeholder="Input text"></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">Add Image(s)</label>
+                            <div class="product-image-upload">
+                                <i class="fas fa-image"></i>
+                            </div>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="" id="has-sku">
+                            <label class="form-check-label" for="has-sku">
+                                this product has an SKU code
+                            </label>
+                        </div>
+                        <div class="mb-4">
+                            <input type="text" class="form-control" placeholder="eg-PROD0001">
+                        </div>
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" value="" id="has-hsn">
+                            <label class="form-check-label" for="has-hsn">
+                                this product has an HSN/SAC code
+                            </label>
+                        </div>
+
+                        <h5 class="fw-bold mb-3 mt-5">Pricing Details</h5>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" value="" id="price-inclusive-gst">
+                            <label class="form-check-label" for="price-inclusive-gst">
+                                price inclusive of GST
+                            </label>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="net-price" class="form-label">Net price</label>
+                                <input type="text" class="form-control" id="net-price" placeholder="eg-80">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="list-price" class="form-label">List price</label>
+                                <input type="text" class="form-control" id="list-price" placeholder="eg-100">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="discount-percentage" class="form-label">Discount percentage</label>
+                                <input type="text" class="form-control" id="discount-percentage" placeholder="eg-40">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="gst-rate" class="form-label">GST rate</label>
+                                <input type="text" class="form-control" id="gst-rate" placeholder="eg-20">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="shipping-charges" class="form-label">Shipping charges (if any)</label>
+                                <input type="text" class="form-control" id="shipping-charges" placeholder="eg-40">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="stock-level" class="form-label">Stock level</label>
+                                <input type="text" class="form-control" id="stock-level" placeholder="eg-110">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="card p-4 h-100">
+                        <img src="https://placehold.co/300x200/e0e0e0/ffffff?text=Product+Image" class="card-img-top mb-3 rounded" alt="Product preview">
+                        <div class="p-3 border rounded text-center">
+                            <h5 class="fw-bold">Product title</h5>
+                            <p class="text-muted small">Esse minim eiusmod amet et incididunt magna consectetur laborum. Ipsum et cillum do exercitation nostrud nostrud ex Consectetur Lorem nostrud sint adipisicing amet ipsum cupidatat Lorem adipisicing veniam officia duis excepteur Lorem labore. Non eu non</p>
+                            <div class="d-flex justify-content-between mt-3">
+                                <span class="fw-bold">RS-100</span>
+                                <span class="text-muted text-decoration-line-through">RS-90</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between mt-5">
+                <button id="back-step-3" class="btn btn-custom-grey">Back</button>
+                <button class="btn btn-custom-blue">Finish</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- jQuery and Bootstrap Bundle with Popper -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    $(document).ready(function() {
+        // Hide all steps except the first one
+        $('.step-section').not('#step-1').hide();
+        $('#step-1').addClass('active');
+
+        // Function to update the progress bar
+        function updateProgressBar(step) {
+            const progress = (step / 3) * 100;
+            $('.progress-bar-custom').css('width', progress + '%');
+        }
+
+        // Step 1: Theme selection logic
+        $('.theme-card').on('click', function() {
+            // Remove 'selected' class from all cards
+            $('.theme-card').removeClass('selected');
+            // Add 'selected' class to the clicked card
+            $(this).addClass('selected');
+
+            // Replace "Apply" button with a checkmark
+            $('.apply-button-container').html('<button class="btn btn-primary apply-btn">Apply</button>');
+            $(this).find('.apply-button-container').html('<i class="fas fa-check-circle text-success fs-3"></i>');
+
+            // Enable the Next button
+            $('#next-step-1').prop('disabled', false);
+        });
+
+        // Navigation logic for 'Next' buttons
+        $('#next-step-1').on('click', function() {
+            if (!$(this).is(':disabled')) {
+                $('#step-1').removeClass('active').hide();
+                $('#step-2').addClass('active').show();
+                updateProgressBar(2);
+            }
+        });
+
+        $('#next-step-2').on('click', function() {
+            $('#step-2').removeClass('active').hide();
+            $('#step-3').addClass('active').show();
+            updateProgressBar(3);
+        });
+
+        // Navigation logic for 'Back' buttons
+        $('#back-step-2').on('click', function() {
+            $('#step-2').removeClass('active').hide();
+            $('#step-1').addClass('active').show();
+            updateProgressBar(1);
+        });
+
+        $('#back-step-3').on('click', function() {
+            $('#step-3').removeClass('active').hide();
+            $('#step-2').addClass('active').show();
+            updateProgressBar(2);
+        });
+    });
+</script>
+
+</body>
+</html>
